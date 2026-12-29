@@ -619,57 +619,9 @@ button {
         display: none;
     }
 
-    .nav-menu li:last-child {
-        display: flex;
-    }
-
-    /* 모바일: 버튼 그룹을 우측 하단 fixed로 배치 */
-    .button-group {
-        position: fixed !important;
-        right: 20px !important;
-        bottom: 30px !important;
-        gap: 12px !important;
-        flex-direction: column !important;
-        z-index: 999;
-    }
-
-    .button-group .btn-book,
-    .button-group .btn-ybs {
-        width: 90px;
-        text-align: center;
-    }
-
-    .book-full {
-        display: none;
-    }
-
-    .book-short {
-        display: inline;
-    }
-
-    .ybs-full {
-        display: none;
-    }
-
-    .ybs-short {
-        display: inline;
-    }
-
-    .btn-book {
-        padding: 8px 0;
-        font-size: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .btn-ybs {
-        padding: 8px 0;
-        font-size: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+    /* 예약 · YBS 묶음(.button-group)은 예전엔 이 폭에서 우측 하단 fixed 로 내려갔다.
+       이제 헤더 줄에 그대로 두고, 우측 하단은 js/trip-float-buttons.js 의
+       예약하기 · 상담하기가 맡는다(전 template-* 공통). */
 
     /* --- DROPDOWN (모바일) --- */
 
@@ -823,7 +775,7 @@ button {
    푸터에 로고가 없어 구분선 아래 사업자정보(대표자·사업자번호) 바로 위에 독립된 줄로 둔다.
    정렬은 사업자정보와 같게 데스크톱 오른쪽, 모바일 왼쪽.
    표시마크 이미지는 세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
-   신고번호 글자가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. */
+   신고번호 글자가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
 .footer-rural-stay-mark-wrap {
     display: flex;
     justify-content: flex-end;
@@ -847,4 +799,29 @@ button {
     .footer-rural-stay-mark-wrap {
         justify-content: flex-start;
     }
+}
+
+/* 실시간 달력: 이 푸터의 글꼴·사업자 정보 텍스트 크기와 색을 따른다. */
+[data-footer-calendar-link][data-footer-calendar-link] {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: black;
+    font-family: var(--font-ko-sub, inherit);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin: 8px 0;
+    text-decoration: none;
+}
+[data-footer-calendar-link]:hover { opacity: 0.8; }
+[data-footer-calendar-link]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 767px) {
+    [data-footer-calendar-link][data-footer-calendar-link] { font-size: 13px; }
 }
